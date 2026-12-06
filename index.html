@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0f766e" />
-    <title>Urgences · Trames texte</title>
+    <title>Mémomed</title>
     <style>
       :root { --ink:#16222b; --muted:#64727c; --line:#dce5e6; --paper:#fffefa; --accent:#0f766e; --soft:#e4f3f1; }
       * { box-sizing: border-box; }
       body { margin:0; min-height:100vh; color:var(--ink); font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; background:#f1f5f4; }
       main { max-width:920px; margin:auto; padding:48px 20px 72px; }
       header { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:30px; }
-      h1 { margin:0; font-size:clamp(2rem,5vw,3rem); letter-spacing:-.055em; line-height:1; }
+      h1 { margin:0; font-size:clamp(2rem,5vw,2rem); line-height:1; }
       .subtitle { margin:8px 0 0; color:var(--muted); }
       .back { color:var(--accent); text-decoration:none; font-weight:700; }
       .search { width:100%; padding:15px 17px; border:1px solid var(--line); border-radius:13px; outline:none; background:var(--paper); font:inherit; }
@@ -23,11 +23,14 @@
       .card:hover,.card:focus-visible { transform:translateY(-2px); border-color:#8bc6c1; outline:none; }
       .icon { width:36px; height:42px; display:grid; place-items:center; flex:0 0 auto; border-radius:8px; color:var(--accent); background:var(--soft); font-weight:800; font-size:.75rem; }
       .label { display:block; font-weight:700; }.detail { display:block; margin-top:2px; color:var(--muted); font-size:.86rem; }
-      dialog { width:min(720px,calc(100% - 32px)); max-height:85vh; padding:0; border:0; border-radius:16px; box-shadow:0 18px 60px #14292640; }
+      dialog { width:min(920px,calc(100% - 32px)); max-height:92vh; padding:0; border:0; border-radius:16px; box-shadow:0 18px 60px #14292640; }
       dialog::backdrop { background:#10251c80; }
       .modal-head { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:20px 22px 14px; border-bottom:1px solid var(--line); }
       .modal-head h3 { margin:0; font-size:1.25rem; }.close { border:0; background:transparent; color:var(--muted); font-size:1.7rem; cursor:pointer; }
-      textarea { width:100%; min-height:310px; padding:20px 22px; border:0; resize:vertical; color:var(--ink); background:var(--paper); font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace; outline:none; }
+      .content { min-height:310px; padding:20px 22px; color:var(--ink); background:var(--paper); white-space:normal; }
+      .content h4 { margin:0 0 16px; color:var(--accent); font-size:1.05rem; }
+      .content p { margin:0 0 15px; }.content ul { margin:0 0 15px; padding-left:22px; }.content li { margin:5px 0; }
+      .content strong { color:#0d4f4a; }.content .note { padding:11px 13px; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:var(--soft); }
       .actions { display:flex; justify-content:flex-end; padding:14px 22px 20px; }.copy { padding:10px 15px; border:0; border-radius:9px; color:white; background:var(--accent); font:inherit; font-weight:700; cursor:pointer; }
       .empty { display:none; text-align:center; color:var(--muted); }.hint { margin-top:45px; color:var(--muted); font-size:.85rem; }
       @media (max-width:560px) { main { padding-top:30px; } header { align-items:start; flex-direction:column; gap:14px; } }
@@ -36,14 +39,13 @@
   <body>
     <main>
       <header>
-        <div><h1>Trames urgences</h1><p class="subtitle">Textes prêts à relire, modifier et copier.</p></div>
-        <a class="back" href="index.html">← Liens PDF</a>
+        <div><h1>Mémomed</h1><p class="subtitle">Trames</p></div>
       </header>
       <input class="search" id="search" type="search" placeholder="Rechercher une trame…" aria-label="Rechercher une trame" autofocus />
 
       <!-- Pour créer une trame : duplique un bouton .card et ajoute son texte dans le script ci-dessous. -->
       <section data-group><h2>Administratif</h2><div class="cards">
-        <button class="card" data-template="certificat"><span class="icon">TXT</span><span><span class="label">Certificat médical</span><span class="detail">Trame à adapter</span></span></button>
+        <button class="card" data-template="FHR"><span class="icon">TXT</span><span><span class="label">FHR</span><span class="detail">Observation médicale initiale</span></span></button>
         <button class="card" data-template="sortie"><span class="icon">TXT</span><span><span class="label">Consignes de sortie</span><span class="detail">Informations au patient</span></span></button>
       </div></section>
       <section data-group><h2>Clinique</h2><div class="cards">
@@ -56,22 +58,135 @@
 
     <dialog id="modal">
       <div class="modal-head"><h3 id="modal-title"></h3><button class="close" aria-label="Fermer">×</button></div>
-      <textarea id="content" aria-label="Contenu de la trame"></textarea>
+      <div class="content" id="content" aria-label="Contenu de la trame"></div>
       <div class="actions"><button class="copy" id="copy">Copier le texte</button></div>
     </dialog>
 
     <script>
-      // Modifie librement les textes entre les accents graves (`…`).
+      // Tu peux utiliser <h4>, <strong>, <p>, <ul><li> et <div class="note"> dans chaque texte.
       const templates = {
-        certificat: { title: 'Certificat médical', text: `Je soussigné(e), Dr [NOM], certifie avoir examiné ce jour M./Mme [NOM, prénom], né(e) le [date de naissance].\n\nConstatations :\n- [à compléter]\n\nCertificat établi à la demande de l'intéressé(e) et remis en main propre pour faire valoir ce que de droit.\n\nFait à [lieu], le [date].` },
-        sortie: { title: 'Consignes de sortie', text: `Vous avez été examiné(e) ce jour aux urgences pour : [motif].\n\nConsignes :\n- [traitement / mesures à domicile]\n- [surveillance]\n\nReconsultez sans délai en cas de :\n- aggravation des symptômes ;\n- apparition de [signes d'alerte] ;\n- toute inquiétude.\n\nUn suivi avec [médecin traitant / spécialiste] est conseillé dans [délai].` },
-        douleur: { title: 'Douleur thoracique', text: `Motif : douleur thoracique depuis [durée].\n\nContexte et facteurs de risque :\n- [à compléter]\n\nCaractéristiques :\n- début / circonstance :\n- siège / irradiation :\n- intensité / durée :\n- signes associés :\n\nExamen clinique :\n- constantes :\n- cardio-pulmonaire :\n- autres :\n\nExamens complémentaires et conclusion :\n[à compléter]` },
-        abdo: { title: 'Douleur abdominale', text: `Motif : douleur abdominale depuis [durée].\n\nInterrogatoire :\n- localisation / irradiation :\n- transit, nausées, vomissements :\n- signes urinaires / gynécologiques :\n- antécédents et traitements :\n\nExamen clinique :\n- constantes :\n- abdomen :\n- autres :\n\nExamens complémentaires et conclusion :\n[à compléter]` }
+        FHR: { title: 'FHR', text: `<section>
+                <h3>Motif de consultation</h3>
+                <p></p>
+
+                <h3>MT</h3>
+                <p></p>
+
+                <h3>Antécédents</h3>
+                <p>
+                  - Médicaux :<br>
+                  - Chirurgicaux :<br>
+                  - Gynécologiques :<br>
+                  - Familiaux :
+                </p>
+
+                <h3>Traitements</h3>
+                <p></p>
+
+                <h3>Allergies</h3>
+                <p></p>
+
+                <h3>Toxiques</h3>
+                <p>
+                  - OH<br>
+                  - Tabac<br>
+                  - Stupéfiants
+                </p>
+
+                <h3>Mode de vie</h3>
+                <p>
+                  - Travail :<br>
+                  - Lieu de vie :<br>
+                  &nbsp;&nbsp;- Domicile ou institution<br>
+                  &nbsp;&nbsp;- Appartement ou maison avec étage, accès avec ascenseur ou escaliers<br>
+                  &nbsp;&nbsp;- Environnement familial avec enfants présents ou IDE/Auxiliaire/Aide-ménagère<br>
+                  &nbsp;&nbsp;- Livraison repas, nombre de passages par jour/semaine<br>
+                  - Réalisation des AVQ : toilette, repas, courses, traitement, canne, déambulateur, fauteuil…
+                </p>
+
+                <h3>Histoire de la maladie</h3>
+                <p>
+                  - Début :<br>
+                  &nbsp;&nbsp;- Depuis quand<br>
+                  &nbsp;&nbsp;- Installation brutale ou progressive
+                </p>
+
+                <p><em>(LITHIASE)</em></p>
+
+                <p>
+                  - Localisation<br>
+                  - Intensité<br>
+                  - Type<br>
+                  - Horaire<br>
+                  - Irradiation<br>
+                  - Associés (signes)<br>
+                  - Soulagement / aggravation<br>
+                  - Évolution
+                </p>
+
+                <h3>Examen clinique</h3>
+
+                <h4>Paramètres hémodynamiques et vitaux</h4>
+                <p>
+                  - GS<br>
+                  - PA<br>
+                  - FC<br>
+                  - FR / SpO2<br>
+                  - T°C<br>
+                  - EN
+                </p>
+
+                <h4>Sur le plan psychique et cognitif</h4>
+                <p>
+                  - Patient calme, coopérant. Humeur stable. Discours cohérent.<br>
+                  - Vigilant et orienté dans le temps et l’espace.
+                </p>
+
+                <h4>Sur le plan cardio-vasculaire</h4>
+                <p>
+                  - Bruits du cœur réguliers sans souffle perçu.<br>
+                  - Pas de marbrures, TRC &lt; 3 secondes.<br>
+                  - Pas d’OMI, mollets souples et indolores.
+                </p>
+
+                <h4>Sur le plan pulmonaire</h4>
+                <p>
+                  - Eupnéique en AA, SpO2 %<br>
+                  - Murmure vésiculaire clair et symétrique.<br>
+                  - Pas de signe de lutte respiratoire.
+                </p>
+
+                <h4>Sur le plan uro-digestif</h4>
+                <p>
+                  - Abdomen souple et dépressible, pas de défense, pas de contracture.<br>
+                  - Pas d’hépatomégalie ni de splénomégalie palpée.<br>
+                  - Pas de signes fonctionnels urinaires.<br>
+                  - BHA bien perçus.<br>
+                  - Dernières selles le …, d’aspect …
+                </p>
+
+                <h4>Sur le plan neurologique</h4>
+                <p>
+                  - GS 15, orienté(e) dans le temps et dans l’espace.<br>
+                  - Pas de trouble de la marche.<br>
+                  - Pas de déficit sensitivo-moteur objectivé.<br>
+                  - Pas d’anomalie des paires crâniennes.
+                </p>
+
+                <h4>Sur le plan cutané</h4>
+                <p></p>
+
+                <h3>Conclusion et proposition de prise en charge</h3>
+                <p></p>
+                </section>` },
+        sortie: { title: 'Consignes de sortie', text: `<h4>Consignes de sortie</h4><p>Vous avez été examiné(e) ce jour aux urgences pour : <strong>[motif]</strong>.</p><p><strong>Consignes à domicile :</strong></p><ul><li>[traitement / mesures à domicile]</li><li>[surveillance]</li></ul><div class="note"><strong>Reconsultez sans délai</strong> en cas d’aggravation des symptômes, d’apparition de [signes d’alerte], ou pour toute inquiétude.</div><p>Un suivi avec [médecin traitant / spécialiste] est conseillé dans [délai].</p>` },
+        douleur: { title: 'Douleur thoracique', text: `<h4>Douleur thoracique</h4><p><strong>Motif :</strong> douleur thoracique depuis [durée].</p><p><strong>Contexte et facteurs de risque :</strong></p><ul><li>[à compléter]</li></ul><p><strong>Caractéristiques :</strong></p><ul><li>Début / circonstance : [à compléter]</li><li>Siège / irradiation : [à compléter]</li><li>Intensité / durée : [à compléter]</li><li>Signes associés : [à compléter]</li></ul><p><strong>Examen clinique :</strong> [constantes, examen cardio-pulmonaire, autres].</p><p><strong>Examens complémentaires et conclusion :</strong> [à compléter]</p>` },
+        abdo: { title: 'Douleur abdominale', text: `<h4>Douleur abdominale</h4><p><strong>Motif :</strong> douleur abdominale depuis [durée].</p><p><strong>Interrogatoire :</strong></p><ul><li>Localisation / irradiation : [à compléter]</li><li>Transit, nausées, vomissements : [à compléter]</li><li>Signes urinaires / gynécologiques : [à compléter]</li><li>Antécédents et traitements : [à compléter]</li></ul><p><strong>Examen clinique :</strong> [constantes, abdomen, autres].</p><p><strong>Examens complémentaires et conclusion :</strong> [à compléter]</p>` }
       };
       const modal = document.querySelector('#modal'), content = document.querySelector('#content'), title = document.querySelector('#modal-title');
-      document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => { const item = templates[card.dataset.template]; title.textContent = item.title; content.value = item.text; modal.showModal(); }));
+      document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => { const item = templates[card.dataset.template]; title.textContent = item.title; content.innerHTML = item.text; modal.showModal(); }));
       document.querySelector('.close').addEventListener('click', () => modal.close());
-      document.querySelector('#copy').addEventListener('click', async () => { await navigator.clipboard.writeText(content.value); document.querySelector('#copy').textContent = 'Copié !'; setTimeout(() => document.querySelector('#copy').textContent = 'Copier le texte', 1400); });
+      document.querySelector('#copy').addEventListener('click', async () => { await navigator.clipboard.writeText(content.innerText); document.querySelector('#copy').textContent = 'Copié !'; setTimeout(() => document.querySelector('#copy').textContent = 'Copier le texte', 1400); });
       const search = document.querySelector('#search'), groups = [...document.querySelectorAll('[data-group]')], empty = document.querySelector('#empty');
       search.addEventListener('input', () => { let count = 0; groups.forEach(group => { let visible = 0; group.querySelectorAll('.card').forEach(card => { const match = card.textContent.toLowerCase().includes(search.value.trim().toLowerCase()); card.hidden = !match; visible += match; }); group.hidden = !visible; count += visible; }); empty.style.display = count ? 'none' : 'block'; });
     </script>
