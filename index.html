@@ -17,19 +17,20 @@
       .search { width:100%; padding:15px 17px; border:1px solid var(--line); border-radius:13px; outline:none; background:var(--paper); font:inherit; }
       .search:focus { border-color:var(--accent); box-shadow:0 0 0 3px #0f766e20; }
       section { margin-top:36px; }
-      h2 { margin:0 0 12px; color:var(--muted); font-size:1rem; letter-spacing:.03em; text-transform:uppercase; }
+      h2 { margin:12 0 0px; color:var(--muted); font-size:1rem; letter-spacing:.03em; text-transform:uppercase; }
       .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:10px; }
       .card { width:100%; display:flex; align-items:center; gap:13px; min-height:78px; padding:14px; border:1px solid var(--line); border-radius:13px; background:var(--paper); color:inherit; text-align:left; font:inherit; cursor:pointer; }
       .card:hover,.card:focus-visible { transform:translateY(-2px); border-color:#8bc6c1; outline:none; }
       .icon { width:36px; height:42px; display:grid; place-items:center; flex:0 0 auto; border-radius:8px; color:var(--accent); background:var(--soft); font-weight:800; font-size:.75rem; }
       .label { display:block; font-weight:700; }.detail { display:block; margin-top:2px; color:var(--muted); font-size:.86rem; }
+      h5 {margin:15px 0 0px; color:var(--muted); font-size:1.3rem;text-transform:uppercase; }
       dialog { width:min(920px,calc(100% - 32px)); max-height:92vh; padding:0; border:0; border-radius:16px; box-shadow:0 18px 60px #14292640; }
       dialog::backdrop { background:#10251c80; }
       .modal-head { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:20px 22px 14px; border-bottom:1px solid var(--line); }
       .modal-head h3 { margin:0; font-size:1.25rem; }.close { border:0; background:transparent; color:var(--muted); font-size:1.7rem; cursor:pointer; }
       .content { min-height:310px; padding:20px 22px; color:var(--ink); background:var(--paper); white-space:normal; }
       .content h4 { margin:0 0 16px; color:var(--accent); font-size:1.05rem; }
-      .content p { margin:0 0 15px; }.content ul { margin:0 0 15px; padding-left:22px; }.content li { margin:5px 0; }
+      .content p { margin:0 0 3px; }.content ul { margin:0 0 15px; padding-left:22px; }.content li { margin:5px 0; }
       .content strong { color:#0d4f4a; }.content .note { padding:11px 13px; border-left:3px solid var(--accent); border-radius:0 8px 8px 0; background:var(--soft); }
       .actions { display:flex; justify-content:flex-end; padding:14px 22px 20px; }.copy { padding:10px 15px; border:0; border-radius:9px; color:white; background:var(--accent); font:inherit; font-weight:700; cursor:pointer; }
       .empty { display:none; text-align:center; color:var(--muted); }.hint { margin-top:45px; color:var(--muted); font-size:.85rem; }
@@ -136,8 +137,8 @@ logout.addEventListener("click", () => {
 
       <!-- Pour créer une trame : duplique un bouton .card et ajoute son texte dans le script ci-dessous. -->
       <section data-group><h2>Administratif</h2><div class="cards">
-        <button class="card" data-template="FHR"><span class="icon">TXT</span><span><span class="label">FHR</span><span class="detail">Observation médicale initiale</span></span></button>
-        <button class="card" data-template="sortie"><span class="icon">TXT</span><span><span class="label">Consignes de sortie</span><span class="detail">Informations au patient</span></span></button>
+        <button class="card" data-template="ObservU"><span class="icon">TXT</span><span><span class="label">Observation urgences</span><span class="detail">Observation médicale initiale</span></span></button>
+        <button class="card" data-template="FHR"><span class="icon">TXT</span><span><span class="label">FHR</span><span class="detail">FHR service</span></span></button>
       </div></section>
       <section data-group><h2>Clinique</h2><div class="cards">
         <button class="card" data-template="douleur"><span class="icon">TXT</span><span><span class="label">Douleur thoracique</span><span class="detail">Trame d’observation</span></span></button>
@@ -156,7 +157,7 @@ logout.addEventListener("click", () => {
     <script>
       // Tu peux utiliser <h4>, <strong>, <p>, <ul><li> et <div class="note"> dans chaque texte.
       const templates = {
-        FHR: { title: 'FHR', text: `<section>
+        ObservU: { title: 'Observation médicale aux urgences', text: `<section>
                 <h3>Motif de consultation</h3>
                 <p></p>
 
@@ -270,9 +271,145 @@ logout.addEventListener("click", () => {
                 <h3>Conclusion et proposition de prise en charge</h3>
                 <p></p>
                 </section>` },
-        sortie: { title: 'Consignes de sortie', text: `<h4>Consignes de sortie</h4><p>Vous avez été examiné(e) ce jour aux urgences pour : <strong>[motif]</strong>.</p><p><strong>Consignes à domicile :</strong></p><ul><li>[traitement / mesures à domicile]</li><li>[surveillance]</li></ul><div class="note"><strong>Reconsultez sans délai</strong> en cas d’aggravation des symptômes, d’apparition de [signes d’alerte], ou pour toute inquiétude.</div><p>Un suivi avec [médecin traitant / spécialiste] est conseillé dans [délai].</p>` },
-        douleur: { title: 'Douleur thoracique', text: `<h4>Douleur thoracique</h4><p><strong>Motif :</strong> douleur thoracique depuis [durée].</p><p><strong>Contexte et facteurs de risque :</strong></p><ul><li>[à compléter]</li></ul><p><strong>Caractéristiques :</strong></p><ul><li>Début / circonstance : [à compléter]</li><li>Siège / irradiation : [à compléter]</li><li>Intensité / durée : [à compléter]</li><li>Signes associés : [à compléter]</li></ul><p><strong>Examen clinique :</strong> [constantes, examen cardio-pulmonaire, autres].</p><p><strong>Examens complémentaires et conclusion :</strong> [à compléter]</p>` },
-        abdo: { title: 'Douleur abdominale', text: `<h4>Douleur abdominale</h4><p><strong>Motif :</strong> douleur abdominale depuis [durée].</p><p><strong>Interrogatoire :</strong></p><ul><li>Localisation / irradiation : [à compléter]</li><li>Transit, nausées, vomissements : [à compléter]</li><li>Signes urinaires / gynécologiques : [à compléter]</li><li>Antécédents et traitements : [à compléter]</li></ul><p><strong>Examen clinique :</strong> [constantes, abdomen, autres].</p><p><strong>Examens complémentaires et conclusion :</strong> [à compléter]</p>` }
+        FHR: { title: 'FHR', text: `<h5>État général</h5>
+              <p>Patient en bon / moyen / mauvais état général. OMS : …</p>
+              <p>Hydratation correcte.</p>
+
+              <h5>Sensoriel</h5>
+              <p>Acuité visuelle et auditive conservées.</p>
+              <p>Pas d’anomalie olfactive ou gustative rapportée.</p>
+              <p>Sensibilité superficielle et profonde conservées.</p>
+
+              <h5>Psychique et cognitif</h5>
+              <p>Patient calme, coopérant. Humeur stable. Discours cohérent.</p>
+              <p>Pas de trouble du comportement objectivé.</p>
+              <p>Patient conscient, vigilant et orienté dans le temps et l’espace.</p>
+              <p>Mémoire et fonctions cognitives grossièrement conservées.</p>
+              <p><strong>Patient vigilant, orienté, discours cohérent, sans trouble cognitivo-comportemental évident.</strong></p>
+
+              <h5>Douleur</h5>
+              <p>Patient algique / non algique au repos.</p>
+              <p>EVA à …/10.</p>
+              <p>Pas de douleur provoquée à l’examen clinique.</p>
+              <p>Traitement antalgique efficace / partiellement efficace.</p>
+              <p><strong>EVA …/10, douleur contrôlée / non contrôlée sous traitement.</strong></p>
+
+              <h5>Cardio-vasculaire</h5>
+              <ul>
+                <li>FC : …</li>
+                <li>TA : …</li>
+                <li>Pas de douleur thoracique.</li>
+                <li>Bruits du cœur réguliers sans souffle perçu.</li>
+                <li>Pas de turgescence jugulaire ni de reflux hépato-jugulaire.</li>
+                <li>Mollets souples et indolores, pas d’œdème des membres inférieurs.</li>
+                <li>Pouls pédieux perçus et symétriques.</li>
+                <li>Pas de marbrure, TRC &lt; 3 s.</li>
+              </ul>
+
+              <h5>Pneumologique</h5>
+              <p>Eupnéique en air ambiant, SpO<sub>2</sub> … %.</p>
+              <p>Murmure vésiculaire bien perçu bilatéralement, sans bruit surajouté, râle, sibilant ni crépitant.</p>
+              <p>Pas de signe de lutte respiratoire.</p>
+
+              <h5>Hépato-gastro-entérologique</h5>
+              <ul>
+                <li>Abdomen souple, dépressible et indolore.</li>
+                <li>Pas d’hépatosplénomégalie.</li>
+                <li>Pas de défense ni contracture.</li>
+                <li>Pas de masse palpable.</li>
+                <li>BHA bien perçus.</li>
+                <li>Dernières selles le …</li>
+              </ul>
+
+              <h5>Sein et appareil uro-génital</h5>
+              <ul>
+                <li>Pas de signe fonctionnel urinaire ni d’hématurie.</li>
+                <li>Pas de douleur à l’ébranlement lombaire.</li>
+                <li>Pas de plainte mammaire ni de nodule retrouvé à la palpation.</li>
+              </ul>
+
+              <h5>Neurologique</h5>
+              <p>Patient conscient, vigilant, orienté. Langage et compréhension conservés.</p>
+              <p>Examen des paires crâniennes sans anomalie objectivée.</p>
+              <p>Pas de déficit sensitivomoteur objectivé aux 4 membres. Tonus normal.</p>
+              <p>ROT présents et symétriques, réflexe plantaire normal.</p>
+              <p>Coordination conservée, pas de syndrome cérébelleux. Marche stable, Romberg négatif.</p>
+              <p>Absence de syndrome méningé.</p>
+
+              <h3>Fonctions supérieures</h3>
+              <ul>
+                <li>Pas d’aphasie objectivée.</li>
+                <li>Pas d’apraxie / d’agnosie.</li>
+                <li>Mémoire et compréhension globalement conservées.</li>
+                <li>Pas de syndrome confusionnel.</li>
+              </ul>
+
+              <h3>Paires crâniennes</h3>
+              <ul>
+                <li>Pupilles isocores et réactives.</li>
+                <li>Motricité oculaire extrinsèque conservée, pas de diplopie.</li>
+                <li>Champ visuel sans déficit évident.</li>
+                <li>Sensibilité faciale conservée.</li>
+                <li>Face symétrique, pas de paralysie faciale.</li>
+                <li>Audition grossièrement conservée.</li>
+                <li>Voile du palais ascensionnant symétriquement.</li>
+                <li>Langue médiane.</li>
+                <li>Élévation des épaules conservée.</li>
+              </ul>
+
+              <h3>Motricité et réflexes</h3>
+              <ul>
+                <li>Pas de déficit moteur objectivé aux 4 membres.</li>
+                <li>Ou déficit moteur prédominant en … coté à …/5 selon le score MRC.</li>
+                <li>Tonus normal / hypertonie / hypotonie.</li>
+                <li>Pas d’amyotrophie ni fasciculations.</li>
+                <li>Manœuvres des bras tendus et de Mingazzini : sans déficit / déficitaires.</li>
+                <li>ROT présents et symétriques, ou vifs / diminués / abolis en …</li>
+                <li>Pas de diffusion polycinétique.</li>
+                <li>Signe de Babinski absent / présent.</li>
+              </ul>
+
+              <h3>Sensibilité, coordination et marche</h3>
+              <ul>
+                <li>Sensibilité superficielle et profonde conservée.</li>
+                <li>Pas de niveau sensitif ni d’ataxie proprioceptive.</li>
+                <li>Épreuves doigt-nez et talon-genou correctes.</li>
+                <li>Pas de dysmétrie, d’adiadococinésie ni de tremblement d’intention.</li>
+                <li>Station debout stable et marche autonome sans aide.</li>
+                <li>Marche sur talons et pointes possible.</li>
+                <li>Romberg négatif.</li>
+              </ul>
+
+              <h3>Signes méningés</h3>
+              <ul>
+                <li>Absence de raideur méningée.</li>
+                <li>Kernig et Brudzinski négatifs.</li>
+              </ul>
+
+              <p><strong>Conclusion :</strong> examen neurologique sans anomalie focale objectivée.</p>
+              <p><strong>Version courte :</strong> Patient conscient, vigilant et orienté. Pas de déficit neurologique focal. Paires crâniennes sans anomalie. ROT symétriques, pas de Babinski. Marche stable.</p>
+
+              <h5>Locomoteur</h5>
+              <ul>
+                <li>Pas de déformation ni d’amyotrophie objectivée.</li>
+                <li>Mobilisation active et passive conservée.</li>
+                <li>Absence de douleur articulaire provoquée.</li>
+                <li>Pas d’épanchement ni de signe inflammatoire articulaire.</li>
+                <li>Force musculaire conservée aux 4 membres.</li>
+                <li>Marche stable sans aide technique.</li>
+              </ul>
+              <p><strong>Pas d’anomalie locomotrice objectivée. Mobilité conservée, sans douleur ni déficit moteur. Marche stable.</strong></p>
+
+              <h5>Cutané</h5>
+              <p>Pas de lésion cutanée notable, d’escarre ni d’éruption.</p>
+
+              <h5>Thyroïde</h5>
+              <p>Pas de goitre palpable. Thyroïde souple, non douloureuse.</p>
+
+              <h5>Aires ganglionnaires</h5>
+              <p>Absence d’adénopathie cervicale, sus-claviculaire, axillaire ou inguinale palpable.</p>` },
+        douleur: { title: 'TEST', text: `` },
+        abdo: { title: 'TEST', text: `` }
       };
       const modal = document.querySelector('#modal'), content = document.querySelector('#content'), title = document.querySelector('#modal-title');
       document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => { const item = templates[card.dataset.template]; title.textContent = item.title; content.innerHTML = item.text; modal.showModal(); }));
