@@ -141,7 +141,7 @@ logout.addEventListener("click", () => {
         <button class="card" data-template="FHR"><span class="icon">TXT</span><span><span class="label">FHR</span><span class="detail">FHR service</span></span></button>
       </div></section>
       <section data-group><h2>Clinique</h2><div class="cards">
-        <button class="card" data-template="douleur"><span class="icon">TXT</span><span><span class="label">Douleur thoracique</span><span class="detail">Trame d’observation</span></span></button>
+        <button class="card" data-template="interrogatoire"><span class="icon">TXT</span><span><span class="label">Interrogatoire</span><span class="detail">Tout venant</span></span></button>
         <button class="card" data-template="abdo"><span class="icon">TXT</span><span><span class="label">Douleur abdominale</span><span class="detail">Trame d’observation</span></span></button>
       </div></section>
       <p class="empty" id="empty">Aucune trame ne correspond à cette recherche.</p>
@@ -408,7 +408,74 @@ logout.addEventListener("click", () => {
 
               <h5>Aires ganglionnaires</h5>
               <p>Absence d’adénopathie cervicale, sus-claviculaire, axillaire ou inguinale palpable.</p>` },
-        douleur: { title: 'TEST', text: `` },
+        interrogatoire: { title: 'Interrogatoire tout venant', text: `<table class="tableau-medical">
+                <thead>
+                  <tr>
+                    <th>MATATET</th>
+                    <th>MDTASFR</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <ul>
+                        <li>Motif</li>
+                        <li>Antécédent</li>
+                        <li>Traitement</li>
+                        <li>Allergie</li>
+                        <li>Toxique</li>
+                        <li>Enceinte ?</li>
+                        <li>Travail</li>
+                      </ul>
+                    </td>
+                    <td>
+                      <ul>
+                        <li>Mode d’apparition</li>
+                        <li>Durée</li>
+                        <li>Type</li>
+                        <li>Amélioration/Aggravation</li>
+                        <li>Signes associés</li>
+                        <li>FDR lié à la plainte</li>
+                        <li>Retentissement (scolaire à rajouter en pédiatrie !)</li>
+                      </ul>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <style>
+                .tableau-medical {
+                  width: 100%;
+                  border-collapse: collapse;
+                  font-family: Arial, sans-serif;
+                  font-size: 14px;
+                  color: #333;
+                }
+
+                .tableau-medical th {
+                  padding: 8px 10px;
+                  text-align: left;
+                  color: #d65b57;
+                  background: #f3f3f3;
+                  font-size: 12px;
+                }
+
+                .tableau-medical td {
+                  width: 50%;
+                  padding: 7px 10px;
+                  vertical-align: top;
+                  border-bottom: 1px solid #eee;
+                }
+
+                .tableau-medical ul {
+                  margin: 0;
+                  padding-left: 16px;
+                }
+
+                .tableau-medical li {
+                  margin: 2px 0;
+                }
+              </style>` },
         abdo: { title: 'TEST', text: `` }
       };
       const modal = document.querySelector('#modal'), content = document.querySelector('#content'), title = document.querySelector('#modal-title');
