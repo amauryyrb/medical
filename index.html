@@ -35,11 +35,102 @@
       .empty { display:none; text-align:center; color:var(--muted); }.hint { margin-top:45px; color:var(--muted); font-size:.85rem; }
       @media (max-width:560px) { main { padding-top:30px; } header { align-items:start; flex-direction:column; gap:14px; } }
     </style>
+
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const password = "memomed";
+    const login = document.querySelector("#login");
+    const form = document.querySelector("#login-form");
+    const input = document.querySelector("#password");
+    const error = document.querySelector("#error");
+    const logout = document.querySelector("#logout");
+
+logout.addEventListener("click", () => {
+  sessionStorage.removeItem("memomed-access");
+  window.location.reload();
+});
+
+    if (sessionStorage.getItem("memomed-access") === "ok") {
+      login.remove();
+      return;
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (input.value === password) {
+        sessionStorage.setItem("memomed-access", "ok");
+        login.remove();
+      } else {
+        error.textContent = "Mot de passe incorrect.";
+        input.value = "";
+        input.focus();
+      }
+    });
+  });
+</script>
   </head>
+  <style>
+  #login {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: #f1f5f4;
+  }
+
+  #login-form {
+    width: min(360px, 100%);
+    padding: 28px;
+    border-radius: 16px;
+    background: #fffefa;
+    box-shadow: 0 12px 35px #14292625;
+  }
+
+  #login h1 { margin: 0; color: #0f766e; }
+  #login p { color: #64727c; }
+
+  #login input {
+    width: 100%;
+    margin: 12px 0;
+    padding: 13px;
+    border: 1px solid #dce5e6;
+    border-radius: 9px;
+    font: inherit;
+  }
+
+  #login button {
+    width: 100%;
+    padding: 12px;
+    border: 0;
+    border-radius: 9px;
+    color: white;
+    background: #0f766e;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  #error { color: #b54236; font-size: .9rem; }
+</style>
+
+
   <body>
+    <div id="login">
+  <form id="login-form">
+    <h1>Mémomed</h1>
+    <p>Mot de passe requis</p>
+    <input id="password" type="password" placeholder="Mot de passe" autofocus />
+    <button>Accéder</button>
+    <p id="error"></p>
+  </form>
+</div>
     <main>
       <header>
         <div><h1>Mémomed</h1><p class="subtitle">Trames</p></div>
+        <a class="logout" id="logout" href="#">Déconnexion</a>
       </header>
       <input class="search" id="search" type="search" placeholder="Rechercher une trame…" aria-label="Rechercher une trame" autofocus />
 
